@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#061814"><title>Rimba Nusa — Selepas Kiamat · v48.1</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+html,body,#dunia,canvas,#pad,#muat,#putar{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#071312;color:#f4fffa;font:600 15px system-ui,sans-serif}
+canvas,#pad,#muat,#putar,#atas{position:absolute;inset:0;outline:0}
+#muat{background:linear-gradient(0deg,#031715 2%,#041e19a8 45%,#09262122),url(kota.png) center/cover;display:flex;align-items:flex-end;padding:8vmin}
+#muat section{width:min(540px,88vw)}
+small{letter-spacing:.21em;color:#6ef3d7;font-weight:800;font-size:clamp(10px,2.4vmin,15px)}
+h1{font-size:clamp(34px,10vmin,86px);letter-spacing:-.05em;line-height:1.04;margin:12px 0 22px}
+progress{accent-color:#68efcc;width:100%;height:7px}#status{font-size:clamp(12px,2.5vmin,17px)}
+button,#tuas{border:1px solid #affde35e;background:#06201fd9;color:white;font:inherit;border-radius:8px;padding:.6em .88em;cursor:pointer;box-shadow:0 2px 12px #00171233}
+button:active,.tekan{background:#6ff4cf!important;color:#04221a!important}
+#atas{inset:env(safe-area-inset-top,0) auto auto 50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;width:max-content;font-size:clamp(11px,1.7vmin,14px)}
+#kuat{width:min(14vw,130px);accent-color:#68efcc}
+#pad{display:none}
+body.sentuh.main #pad{display:block}
+#pad button,#tuas{position:absolute;display:grid;place-items:center;border-radius:50%;height:14vmin;width:14vmin;font-size:3vmin;padding:0;background:#0319199c;text-shadow:0 1px 2px black}
+#tuas{bottom:9%;left:max(6%,env(safe-area-inset-left));width:34vmin;height:34vmin;border:2px solid #ffffff65;background:#0319194d}
+#tuas i{width:42%;height:42%;border-radius:50%;background:#bcfff7a1;border:2px solid #e5fff9}
+#pad .api{width:19vmin;height:19vmin;background:#a14329bb;border:2px solid #ffcf97}
+#pad .guna{background:#065f50c9;border-color:#6ff4cf}
+#putar{display:none;background:#051c1a;align-items:center;justify-content:center;text-align:center;padding:12vw}
+[hidden]{display:none!important}
+@media(orientation:portrait) and (pointer:coarse){#putar{display:flex}}
+
+
+#pilih{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;background:#041714;z-index:10}
+#pilih a{color:white;text-decoration:none;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:6vw 5vw;isolation:isolate;cursor:pointer}
+#pilih svg,#pilih img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2;transition:transform .8s}
+#pilih a:before{content:"";position:absolute;inset:0;background:linear-gradient(#03181c48,transparent 32%,#021814e6 84%,#02130ff7);z-index:-1}
+#pilih a+a{border-left:2px solid #dff2d75c}
+#pilih a+a:before{background:linear-gradient(#08182f33,transparent 28%,#07131cf2 88%)}
+#pilih a:hover :is(svg,img){transform:scale(1.045)}
+#pilih h2{font-size:clamp(32px,5vw,88px);letter-spacing:-.055em;line-height:1.02;margin:12px 0}
+#pilih p{font-size:clamp(12px,1.35vw,20px);color:#e4eae5;font-weight:450;max-width:32em}
+#pilih strong{display:inline-block;background:#fbdda3;color:#142319;padding:14px 24px;margin-top:12px;border-radius:6px}
+#pilih a+a strong,#atas #menu{background:#76efd7;color:#04231e}
+#pilih header{position:absolute;z-index:4;top:5vh;text-align:center;width:100%;text-shadow:0 2px 10px #031917;font-size:clamp(12px,1.25vw,20px);letter-spacing:.22em;pointer-events:none}
+#pilih small{color:#ffe7b6}#pilih a+a small{color:#80f6dc}
+#talian{position:absolute;top:7%;left:50%;transform:translateX(-50%);padding:4px 10px;background:#061816ce;font-size:clamp(10px,1.8vmin,16px);white-space:nowrap;color:#9dffdc;border-radius:5px;pointer-events:none}
+@media(orientation:portrait){#pilih{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#pilih a{padding:5vh 7vw}#pilih header{top:2vh}#pilih h2{font-size:clamp(29px,9vw,55px)}#pilih strong{margin-top:0;padding:9px 16px}#pilih a+a{border-left:0;border-top:1px solid white}}
+@media(max-height:520px){#atas{font-size:10px}#atas button{padding:5px 7px}#kuat{width:8vw}#pilih strong{padding:8px 14px;margin:0}#pilih h2{font-size:7.8vmin}#talian{top:9%}}
+body.main #tukar{display:none}body.sentuh.main #talian{top:21%;font-size:clamp(10px,2vmin,15px)}body.sentuh.main #atas{font-size:clamp(10px,1.7vmin,13px)}body.sentuh.main #kuat{width:7vw}</style><style>body.main:not(.sentuh) #atas{font-size:clamp(10px,1.02vw,14px);gap:3px}body.main:not(.sentuh) #atas button{padding:5px 7px}body.main #kuat{width:6vw}body.main #talian{pointer-events:none}body.main #atas #menu{max-width:9vw}</style><style>body.main #buka24,body.dalam31 #buka24{display:none!important}#akaun31{position:fixed;z-index:15;top:12px;right:12px;padding:9px 14px;background:#102420eb;border-radius:9px;color:#f2fffa;font-size:13px}#akaun31 a{color:#74efd3}</style><style>body.dalam31:not(.main) #talian{top:auto;bottom:0;pointer-events:none;padding:2px 8px;font-size:clamp(10px,2.3vh,14px)}body.dalam31:not(.main) #atas{max-height:7vh;padding:0}body.dalam31:not(.main) #atas button{padding:3px 6px}</style><style>#tel nav{display:flex;flex-wrap:wrap;gap:5px}#tel #masukGM{font-weight:800;min-width:60px}#tel{overscroll-behavior:contain;touch-action:pan-y}#tel [hidden]{display:none!important}</style><link rel="icon" href="kota.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="masuk.css?v=48.1"><style>#pilih .muka47 p a{display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:3px}#pilih .muka47 p a::before{content:none}</style></head>
+<body><dialog id="sumberSeni"><button id="kembaliSeni">Tutup</button><h2>Kredit seni</h2><p>136 model asal Rimba Nusa dan 19 model Sketchfab di bawah <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>.</p><p><a href="https://sketchfab.com/3d-models/low-poly-gun-pack-weapon-pack-assets-44c6451b7bc44831acec3d851bab2c22" target="_blank" rel="noreferrer">Low Poly Gun Pack - Weapon Pack Assets</a><br>Logicgo Infotech &middot; 8 model<br><small>Kemasan gelap, bahan kepada warna bucu, padanan visual tangan, ikon dan LOD.</small></p><p><a href="https://sketchfab.com/3d-models/sci-fi-weapon-collection-lowpoly-stylized-pack-d01979bfd4184d42b06cb697ab009f28" target="_blank" rel="noreferrer">Sci-Fi Weapon Collection – LowPoly Stylized Pack</a><br>Faridmajore &middot; 10 model<br><small>Kemasan gelap, bahan kepada warna bucu, padanan visual tangan, ikon dan LOD.</small></p><p><a href="https://sketchfab.com/3d-models/m4a1-assault-rifle-game-ready-c2a3c7b3ed4844b895a504f1bbe4f931" target="_blank" rel="noreferrer">M4A1 Assault Rifle Game Ready</a><br>polupan.andrew &middot; 1 model<br><small>Kemasan gelap daripada fail Aidil, ringkasan geometri, tekstur 1K, padanan visual tangan, ikon dan LOD.</small></p></dialog><div id="akaun31">Tetamu · v48.1</div><nav id="pilih" aria-label="Masuk ke Kota Sentosa">
+ <img src="kota.png" alt="" fetchpriority="high">
+ <div class="muka47">
+  <small>KOTA SENTOSA <span>/</span> DUNIA TERBUKA</small>
+  <h2>Rimba Nusa<br><em>Selepas Kiamat</em></h2>
+  <p>Tekan <b>Tab</b> atau sentuh <b>Beg</b> untuk mengurus barang.<br>Hos baharu menggunakan sesi tetamu berasingan.<br><a style="color:#ffb84d" href="https://rimba-nusa-selepas-kiamat.netlify.app/" target="_blank" rel="noopener noreferrer">Buka simpanan lama di Netlify</a></p>
+  <button id="kota" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg>Main dalam talian</button>
+  <p id="halangan48" role="alert" hidden></p><div class="putar47">Untuk paparan terbaik, pusing telefon melintang.</div>
+ </div>
+<button id="seniKredit" type="button">Kredit seni</button></nav>
+<main id="dunia" hidden><canvas id="c" tabindex="0" aria-label="Permainan Kota Sentosa"></canvas>
+<div id="pad"><div id="tuas"><i></i></div></div>
+<div id="muat"><section><small>RIMBA NUSA &nbsp; / &nbsp; SELEPAS KIAMAT</small><h1>Kota Sentosa</h1><progress id="p" value="0" max="1"></progress><p role="status" id="status">Menyediakan dunia.</p><button id="cuba48" type="button" hidden>Muat semula</button></section></div>
+<div id="atas"><button id="menu">Menu utama</button><button id="buka24">Panduan 24 bab</button><button id="ubah36" title="Tukar perspektif (P)">Kamera</button><button id="ikhtiar37" aria-keyshortcuts="y" title="Ikhtiar hidup (Y)">Ikhtiar</button><button id="tapak36" title="Bina atau jejak kem (U)">Kem</button><button id="telefon">Telefon</button><button id="audio" aria-label="Hidupkan atau senyapkan bunyi">Bunyi</button><input id="kuat" aria-label="Kelantangan" type="range" min="0" max="100"><button id="tukar">Kawalan sentuh</button><button id="dengar">Tembakan</button><button id="ujiIsi">Isi peluru</button><button id="penuh">Skrin penuh</button></div>
+<div id="putar"><div><small>RIMBA NUSA</small><h2>Pusing telefon ke sisi untuk bermain</h2></div></div></main>
+<dialog id="tel">
+<style>
+#tel{width:min(470px,95vw);max-height:88dvh;overflow:auto;padding:20px;color:#e6fff8;background:#071e24;border:1px solid #38746b;border-radius:16px;font:15px/1.5 system-ui;text-align:left;touch-action:pan-y;user-select:text}
+#tel::backdrop{background:#001018a8}#tel *{touch-action:manipulation}#tel h3{color:#85f1cc;margin:9px 0}#tel p{margin:10px 0}#tel button,#tel input{font:inherit;margin:3px 1px;padding:8px;border-radius:8px}#tel input{user-select:text;-webkit-user-select:text;display:block;width:98%;background:#14343d;color:white;border:1px solid #42636a}#tel button{background:#24505a;color:white;border:0}#tel .utama,#tel button:focus{background:#77efd4;color:#00232b}#tel select{padding:10px;background:#183f46;color:white}#panelGM label{display:block;margin:12px 0}#tel small{letter-spacing:normal;display:block;color:#b2cec9}#tel output{color:#ffd68c;display:block;overflow-wrap:anywhere}#tel audio{display:block;width:100%}#tel [hidden]{display:none!important}#perbualan,#pesanKlan{overflow-wrap:anywhere;max-height:180px;overflow:auto;touch-action:pan-y}#tel section{margin:12px 0}#tel nav{border-bottom:1px solid #436469;padding-bottom:9px}
+@media(max-width:800px){#atas{max-width:100vw;flex-wrap:wrap;justify-content:center}#atas button{padding:4px 6px}#atas #kuat{max-width:55px}}
+</style>
+<button style="float:right" id="tutupTel">Tutup x</button><h3>RimbaChat</h3>
+<nav><button id="masukGM" hidden style="background:#f89a41;color:#111">GM</button><button id="dekatTel">Daerah</button><button id="pasar38" hidden>Pedagang Misteri</button><button id="klan38">Klan</button><button id="awan38">Awan</button><button id="awanTel" disabled hidden>Awan</button><button id="klanTel" disabled hidden>Klan</button></nav>
+<output id="maklum" aria-live="polite"></output><section id="dalam38" hidden></section>
+<section id="panduan24" hidden><h3>Panduan 24 bab</h3><small>Pilih tajuk untuk cara bermain. Teks kuning menunjukkan had versi semasa.</small><input type="search" placeholder="Cari tajuk atau aktiviti" id="cari24"><div id="buku24"></div></section><section id="panelGM" hidden><button type="button" aria-pressed="false" id="kebal27">Mod kebal · Mati</button><p>Untuk watak GM pada peranti ini sahaja. Mod kebal tamat apabila sesi ditutup.</p>
+<h3>Tetapan dunia</h3>
+<small id="versiGM"></small>
+<form id="borangGM">
+<fieldset id="masa43"><legend>Masa muncul semula</legend>
+<small id="panduan43">Masukkan 10 hingga 1,800 saat bagi setiap jenis. Untuk kem, masa dikira selepas seluruh kumpulan tewas.</small>
+<div class="grid43">
+<label><span>Zombi<small id="tempohrespawnZombi" aria-hidden="true"></small></span><input required type="number" inputmode="numeric" min="10" max="1800" step="1" value="90" id="gmrespawnZombi" aria-describedby="panduan43" aria-label="Zombi (saat)"></label>
+<label><span>Penyamun<small id="tempohrespawnPenyamun" aria-hidden="true"></small></span><input required type="number" inputmode="numeric" min="10" max="1800" step="1" value="180" id="gmrespawnPenyamun" aria-describedby="panduan43" aria-label="Penyamun (saat)"></label>
+<label><span>Askar upahan<small id="tempohrespawnUpahan" aria-hidden="true"></small></span><input required type="number" inputmode="numeric" min="10" max="1800" step="1" value="180" id="gmrespawnUpahan" aria-describedby="panduan43" aria-label="Askar upahan (saat)"></label>
+<label><span>Haiwan<small id="tempohrespawnHaiwan" aria-hidden="true"></small></span><input required type="number" inputmode="numeric" min="10" max="1800" step="1" value="180" id="gmrespawnHaiwan" aria-describedby="panduan43" aria-label="Haiwan (saat)"></label>
+</div></fieldset>
+<label class="suis36">Tukar perspektif<input type="checkbox" id="gmpandang"></label><label class="suis36">Bina kem di tanah lapang<input type="checkbox" id="gmbina"></label><label class="suis36">Jatuhkan semua barang apabila mati<input type="checkbox" id="gmjatuh"></label><label class="suis36">PvP di luar zon selamat<input type="checkbox" id="gmpvp"></label>
+<label>Cuaca <select id="gmhujan"><option value="0">Ikut pelayan</option><option value="1">Cerah</option><option value="2">Hujan</option><option value="3">Mendung</option><option value="4">Ribut</option></select></label><label>Siang (minit)<input type="number" id="gmsiang" min="5" max="90" required></label><label>Malam (minit)<input type="number" id="gmgelap38" min="5" max="90" required></label><label>Peti udara setiap 5–60 minit · 0 untuk tutup<input type="number" id="gmgugur" min="0" max="60" required></label><label>Had serbuan 10–20% · 0 untuk tutup<input type="number" id="gmrompak" min="0" max="20" required></label><label>Perlindungan selepas serbuan (jam)<input type="number" id="gmlindung" min="1" max="72" required></label>
+<label>Kerosakan zombi dan kekerapan kemunculan di luar (%)<input required type="number" min="50" max="200" id="gmancaman"></label>
+<label>Lapar dan dahaga (%)<input required type="number" min="50" max="200" step="1" value="100" id="gmsusut"></label>
+<label>Ketahanan benteng (%)<input required type="number" min="50" max="200" step="1" value="100" id="gmbenteng"></label>
+<label>Ganjaran zombi dan penyamun (%)<input required type="number" min="50" max="300" id="gmganjaran"></label>
+<label>Penggunaan petrol (%)<input required type="number" min="0" max="200" id="gmpetrol"></label>
+<label>Bilangan hidupan setiap habitat (0 hingga 10)<input required type="number" min="0" max="10" id="gmfauna"></label>
+<label><input type="checkbox" id="gmmalam" style="display:inline;width:auto"> Paksa Malam Berdarah di dunia terbuka</label>
+<label>Pengumuman kepada pemain<input maxlength="90" id="gmberita"></label>
+<div class="tindakan43"><button class="utama" type="submit">Simpan tetapan</button>
+<button id="segarGM" type="button">Muat semula</button></div></form>
+<h3>Sejarah tetapan</h3><small>Pilih versi untuk menyemak semula tetapan sebelum menerapkannya.</small><div id="sejarahGM"></div>
+</section><section id="daerahTel"><p id="beritaGM"></p><small>Mesej dapat dilihat oleh semua pemain di daerah ini. Nombor pemain berubah setiap sesi.</small>
+<div id="perbualan"></div><input id="teksTel" maxlength="140" placeholder="Tulis mesej"><button id="hantarTel" class="utama">Hantar</button><button id="sosTel">SOS · Kongsi lokasi</button><button id="senyapTel">Senyapkan daerah</button></section>
+<section id="logTel" hidden><p>Gunakan Awan untuk menyimpan salinan tetamu.</p></section>
+<section id="simpananTel" hidden><b id="namaTel"></b><p id="rekodTel"></p>
+<small>Masuk ke kota atau dunia terbuka untuk mengemas kini simpanan peranti. Semasa misi, simpanan terakhir digunakan. Simpan secara manual sebelum bertukar peranti.</small>
+<button id="simpanTel" class="utama">Simpan ke awan</button><button id="muatTel">Pulihkan ke peranti</button><button id="keluarTel">Log keluar</button></section>
+<section id="kumpulanTel" hidden>
+<div id="baruTel"><input id="namaKlan" placeholder="Nama klan baharu" maxlength="24"><button id="ciptaTel">Tubuhkan klan</button><small>Ketua kekal dalam klan yang ditubuhkan.</small><input id="kodKlan" placeholder="Kod jemputan ketua"><button id="sertaiTel">Sertai klan</button></div>
+<div id="ahliTel"><h3 id="tajukKlan"></h3><input id="jemputTel" readonly aria-label="Kod jemputan"><button id="salinTel">Salin kod jemputan</button><button id="undurTel">Tinggalkan klan</button>
+<div id="pesanKlan"></div><input id="teksKlan" maxlength="180" placeholder="Mesej untuk ahli klan"><button id="kirimTel" class="utama">Hantar</button><button id="segarTel">Semak mesej</button>
+<p>Pesanan suara</p><small>Rakam sehingga 5 saat dan semak dahulu. Tiga rakaman terkini boleh didengar ahli klan selepas dihantar.</small><button id="rakamTel">Rakam</button><audio id="dengarTel" controls hidden></audio><button hidden id="suaraTel">Hantar rakaman</button></div></section></dialog><style>
+body:not(.main) #c{top:39px;height:calc(100% - 39px)}
+body:not(.main) #atas{max-height:38px;flex-wrap:nowrap}
+body.dalam31:not(.main) #talian{display:none}
+body:not(.main) #dunia{background:#0d1016}
+body.main #pad button[data-k="49"],body.main #pad button[data-k="50"],body.main #pad button[data-k="51"]{bottom:6.7vmin!important;height:8vmin!important;width:21vmin!important;background:transparent!important;border:1px solid #ffaf5377;color:transparent;text-shadow:none}
+body.main #pad button[data-k="49"]{left:calc(50% - 32.5vmin)!important}
+body.main #pad button[data-k="50"]{left:calc(50% - 10.6vmin)!important}
+body.main #pad button[data-k="51"]{left:calc(50% + 11.25vmin)!important}
+body.main #pad button[data-k="49"].tekan,body.main #pad button[data-k="50"].tekan,body.main #pad button[data-k="51"].tekan{border:2px solid orange}
+@media(max-width:720px){body:not(.main) #kuat,body:not(.main) #penuh{display:none}body.main #atas button{padding:3px 4px;font-size:12px}}
+@media(max-aspect-ratio:19/10){body.sentuh.main #pad button[data-k="107"],body.sentuh.main #pad button[data-k="120"]{top:22%!important}body.sentuh.main #pad button[data-k="9"],body.sentuh.main #pad button[data-k="109"],body.sentuh.main #pad button[data-k="99"],body.sentuh.main #pad button[data-k="113"]{transform:translateX(14vmin)}}
+</style><style>
+#pilih a+a strong,#atas #menu,#tel .utama,#tel button:focus,#tel #masukGM{background:#ff961f!important;color:#151310!important;text-shadow:none}
+#pilih a+a small{color:#ffbf62}#pilih a+a p{font-size:clamp(15px,2.8vmin,22px);color:white;font-weight:600}
+#atas button,#pad button,#tel button{font-weight:750;border:1px solid #ffffff50;background:#11151cf5;color:#fff;letter-spacing:.01em}
+#atas button{min-height:32px;font-size:clamp(13px,2.4vmin,16px);padding:5px 9px}
+body.main #kuat,body.main #menu,body.main #dengar,body.main #ujiIsi,body.main #buka24,body.main #penuh{display:none}
+body:not(.main) #ikhtiar37,body:not(.main) #ubah36,body:not(.main) #tapak36{display:none}
+#atas{gap:4px;padding:3px;max-width:98vw}
+body.main #atas #ikhtiar37,body.main #atas #ubah36{color:#ffc073;border-color:#ec8b23}
+#pad button[data-k]{font-weight:800;font-size:clamp(13px,3.15vmin,20px)!important;background:#0b0e15db;border:1px solid #ffffff88;text-shadow:0 1px 2px black}
+#pad button.tekan,#pad button.api{background:#ee690b;border:2px solid white}
+#pad button.guna{background:#11594aea}
+body #talian{font-size:13px!important;background:#101217da;color:#fff1d7;top:42px}
+#tel{width:min(800px,94vw);max-height:91dvh;box-sizing:border-box;background:#101116fa;border:1px solid #fa9325;color:white;font:600 clamp(16px,3vmin,20px)/1.35 system-ui;padding:16px 20px;border-radius:12px}
+#tel h3{font-size:1.4em;color:#ffae49;margin:4px 0 12px}
+#tel button,#tel input,#tel select{border-radius:7px;padding:9px;font-weight:700;min-height:42px;box-sizing:border-box;background:#252931;color:white}
+#tel small,#tel p{font-size:.91em;color:#e8e9ef}
+#tel nav{display:flex;gap:6px}#tel nav button{flex:1}
+#tel nav button:disabled{opacity:.46}
+#tel #borangGM label{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#22252c;padding:8px 12px;margin:6px 0;border-radius:6px}
+#tel #borangGM input[type=number]{width:6em}#tel #borangGM input[type=checkbox]{accent-color:#ff941c;width:30px!important;height:30px;min-height:30px}
+#tel #borangGM .suis36 input{appearance:none;display:grid;place-content:center;width:100px!important;min-width:100px;height:36px;border:0;border-radius:28px;cursor:pointer;background:#484d55}
+#tel .suis36 input:after{content:"Mati"}#tel .suis36 input:checked:after{content:"Aktif"}#tel #borangGM .suis36 input:checked{background:#ff971e;color:#17120c}
+#tel #borangGM .utama{min-width:50%}
+#tel #masa43{min-width:0;margin:12px 0 8px;border:1px solid #825624;border-radius:9px;padding:6px 10px 10px}
+#tel #masa43 legend{font-size:1.05em;color:#ffb660;font-weight:800;padding:0 6px}
+#tel #masa43 .grid43{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:6px;margin-top:9px}
+#tel #borangGM #masa43 label{margin:0;gap:6px;padding:5px 9px;min-width:0}
+#tel #masa43 span{line-height:1.25}#tel #masa43 small{display:block;font-weight:500}#tel #masa43 span small{color:#ffd098;font-size:14px;margin-top:2px}
+#tel #borangGM #masa43 input{width:5.4em;min-width:5em;flex-shrink:0;border:1px solid #717782;background:#12151b;min-height:44px;font-size:17px;text-align:center;font-variant-numeric:tabular-nums}
+#tel #masa43 input:focus-visible{outline:2px solid #ffb660;outline-offset:1px}
+#tel #borangGM .tindakan43{display:flex;gap:6px;flex-wrap:wrap;background:#101116;padding-block:5px;z-index:1}
+#tel #borangGM .tindakan43 button{flex:1 1 auto;min-height:44px}
+@media(min-height:350px){#tel #borangGM .tindakan43{position:sticky;bottom:0}#tel #borangGM input,#tel #borangGM select{scroll-margin-bottom:76px}}
+#tel #kebal27[aria-pressed=true]{background:#ff9320;color:#111}
+@media(max-height:540px){#atas button{font-size:13px;padding:4px 6px;min-height:28px}body.main #atas button{min-height:32px}#atas #dengar,#atas #ujiIsi{display:none}#tel{padding:10px 14px}body.main:not(.sentuh) #talian{top:38px}body:not(.main) #talian{display:none}}
+@media(max-aspect-ratio:19/10){body.sentuh.main #pad button[data-k="107"],body.sentuh.main #pad button[data-k="120"]{top:25%!important}}
+
+body.main #atas #ikhtiar37{color:#19150d;border-color:#ffb54a;background:#ff9b28}
+body.main #atas #ikhtiar37:focus-visible{outline:3px solid #fff}
+body.dalam31:not(.main) #atas #ujiIsi,body.dalam31:not(.main) #atas #dengar{display:none}
+body.sentuh.main #pad button[data-k="107"],body.sentuh.main #pad button[data-k="120"]{font-size:clamp(11px,2.9vmin,20px)!important;padding-inline:0}
+@media(max-height:360px){body.main #atas button{min-height:27px!important}body.sentuh.main #pad button[data-k]{padding-inline:0;font-size:clamp(11px,3.3vmin,15px)!important}}
+</style><div id="talian" hidden></div><script src="bunyi.js?v=48.1"></script><script src="kawalan.js?v=48.1"></script><script src="dunia.js?v=48.1"></script><script src="Dunia.loader.js?v=48.1"></script><script src="mula.js?v=48.1"></script></body></html>
+
+
+
+
+
+
+
+
+
+
