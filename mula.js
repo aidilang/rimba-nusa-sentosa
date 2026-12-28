@@ -21,7 +21,7 @@ async function panggil47(path,opts={}){
  if(!/^\/api\/(sesi|tetapan|pasar38|awan38)$/.test(path)||!tetamu47)throw Error('Perlu sesi tetamu.');
  const headers=new Headers(opts.headers);headers.set('x-rn47',tetamu47);
  headers.set('apikey',rnHos47.awam);
- return fetch(rnHos47.api+'/functions/v1/sentosa-rimba49/'+path.slice(5),{...opts,headers,redirect:'error',credentials:'omit'})
+ return fetch(rnHos47.api+'/functions/v1/sentosa-rimba50/'+path.slice(5),{...opts,headers,redirect:'error',credentials:'omit'})
 }
 // Medan aksesori wujud pada peranti. Pelayan sedia ada mengesahkan rekod v47.
 function asing48(data){
@@ -75,7 +75,7 @@ el('kota').onclick=async e=>{
  'use strict';
 const statusRN=el('status');
 function gagal(msg){el("cuba48").hidden=false;el('muat').hidden=false;statusRN.textContent='Permainan tidak dapat dibuka. Pastikan WebGL 2 tersedia dan muat semula halaman.';console.error(msg)}
-const sumber=window.failRN||{dataUrl:'Dunia.data.unityweb?v=49',frameworkUrl:'Dunia.framework.js.unityweb?v=49',codeUrl:'Dunia.wasm.unityweb?v=49'};
+const sumber=window.failRN||{dataUrl:'Dunia.data.unityweb?v=50',frameworkUrl:'Dunia.framework.js.unityweb?v=50',codeUrl:'Dunia.wasm.unityweb?v=50'};
 const tetap29=location.search.includes("penuh"),rendah29=location.search.includes("ringan");
 let skala29=tetap29?Math.min(2,devicePixelRatio):rendah29?.72:matchMedia("(pointer:coarse)").matches?.8:1;
 function saiz29(){let hMin=playing?(tetap29?540:Math.round(385+155*Math.max(0,Math.min(1,(skala29-.67)/.33)))):670;const skrin=Math.max(1,canvas.clientHeight),asas=Math.min(1.85,Math.max(1.5,devicePixelRatio),540/skrin);let k=playing?(tetap29?skala29:Math.max(.78,Math.min(1.65,hMin/skrin),Math.max(1,asas)*skala29)):Math.max(1,Math.min(2,Math.max(!tetap29&&skrin>=620?1.22:1.5,devicePixelRatio,670/skrin)));let w=2*Math.round(canvas.clientWidth*k/2),h=2*Math.round(canvas.clientHeight*k/2);if(w&&h&&(canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h}}
@@ -304,7 +304,7 @@ window.rnNiaga39=()=>{
  window.pemainRN.SendMessage('Sentosa','Telefon','buka')
  tel.showModal();tel.dataset.lot='09';buka('pasar38')
 }
-// ID 0–11 bekalan, 12–166 senjata, 167–172 pakaian dan 173–178 peluru.
+// ID asal 0–178 kekal. ID 179–220 ialah enam kelengkapan bagi setiap gred 1–7.
 function aktif49(n){
  return n<30?0:n<55?1:n<70?2:n<80?1:n<92?3:n<102?4:n<110?5:0
 }
@@ -314,18 +314,41 @@ function bil49(b,i){
   const n=i-12
   return b.milik[n]&&!b.slot.includes(n)&&!b.senjata36?.[n]&&!b.terikat49?.[n]?1:0
  }
- if(i<173){
-  const n=i-167
+ if(i<173||i>=179){
+  const n=i<173?i-167:(i-179)%6,g=i<173?0:1+Math.floor((i-179)/6)
   if(b.barang36?.length===12)return 0
   const pakai=n<3?b.gear32[n+2]:b.hias48[n-3]
-  return Math.max(0,b.kain49[n]-(pakai===155+n?1:0))
+  const bil=g===0?b.kain49[n]:(b.koleksi50?.[i-179]??0)
+  return Math.max(0,bil-(pakai===155+n&&(b.gred50?.[n]??0)===g?1:0))
  }
  return i-173===aktif49(b.alat)?b.baki:b.simpanan38[i-173]
+}
+// Bekalan dalam stok baharu sudah termasuk pembelian. Kira tambahan lain sekali sahaja.
+function ruang50(b,stok=b.stok,masuk=null){
+ const g=b.barang36?.length!==12&&b.hias48[2]===160?(b.gred50?.[5]??0):0
+ const saiz=[20,24,30,36,42,48,54,60][g]
+ const had=Math.max([20,35,50,65,80,95,110,125][b.beg],saiz)
+ const kg=Math.max([200,300,400,500,650,800,1000,1300][b.beg],10*saiz)+((b.bakat37&1)?40:0)
+ const berat=stok.reduce((a,v,i)=>a+v*[5,4,1,1,12,15,2,8,8,1,6,5][i],0)
+ let petak=stok.reduce((a,v)=>a+Math.ceil(v/10),0)
+ for(let i=0;i<155;i++)if(b.milik[i]&&!b.slot.includes(i)&&!b.senjata36?.[i])petak++
+ for(let i=167;i<=220;i++){
+  if(i>=173&&i<179){
+   const bil=bil49(b,i)+(masuk?.i===i?masuk.bil:0)
+   petak+=Math.ceil(bil/[500,500,500,500,10,30][i-173])
+  }else petak+=bil49(b,i)
+ }
+ if(masuk&&masuk.i>=12&&(masuk.i<173||masuk.i>=179))petak+=masuk.bil
+ return {petak,had,berat,kg}
 }
 
 
 const label49=["Kancil Asal","Kancil Bara","Kancil Kabus","Kancil Ular","Kancil Senja","Kancil Taufan","Kancil Layar","Kancil Purnama","Kancil Kilat","Kancil Lang","Kancil Bayu","Kancil Ribut","Kancil Helang","Kancil Rimba","Kancil Diraja","Tiong Asal","Tiong Bara","Tiong Kabus","Tiong Ular","Tiong Senja","Tiong Taufan","Tiong Layar","Tiong Purnama","Tiong Kilat","Tiong Lang","Tiong Bayu","Tiong Ribut","Tiong Helang","Tiong Rimba","Tiong Diraja","Rajawali Asal","Rajawali Bara","Rajawali Kabus","Rajawali Ular","Rajawali Senja","Rajawali Taufan","Rajawali Layar","Rajawali Purnama","Rajawali Kilat","Rajawali Lang","Rajawali Bayu","Rajawali Ribut","Rajawali Helang","Rajawali Rimba","Rajawali Diraja","Rajawali Timur","Rajawali Merah","Rajawali Utara","Rajawali Malam","Rajawali Duri","Rajawali Ombak","Rajawali Rusa","Rajawali Badai","Rajawali Delta","Rajawali Wira","Belatuk Asal","Belatuk Bara","Belatuk Kabus","Belatuk Ular","Belatuk Senja","Belatuk Taufan","Belatuk Layar","Belatuk Purnama","Belatuk Kilat","Belatuk Lang","Belatuk Bayu","Belatuk Ribut","Belatuk Helang","Belatuk Rimba","Belatuk Diraja","Tenggiling Asal","Tenggiling Bara","Tenggiling Kabus","Tenggiling Ular","Tenggiling Senja","Tenggiling Taufan","Tenggiling Layar","Tenggiling Purnama","Tenggiling Kilat","Tenggiling Lang","Guruh Asal","Guruh Bara","Guruh Kabus","Guruh Ular","Guruh Senja","Guruh Taufan","Guruh Layar","Guruh Purnama","Guruh Kilat","Guruh Lang","Guruh Bayu","Guruh Ribut","Tempua Asal","Tempua Bara","Tempua Kabus","Tempua Ular","Tempua Senja","Tempua Taufan","Tempua Layar","Tempua Purnama","Tempua Kilat","Tempua Lang","Serunai Asal","Serunai Bara","Serunai Kabus","Serunai Ular","Serunai Senja","Serunai Taufan","Serunai Layar","Serunai Purnama","Meranti Asal","Meranti Bara","Meranti Kabus","Meranti Ular","Meranti Senja","Meranti Taufan","Meranti Layar","Meranti Purnama","Meranti Kilat","Meranti Lang","Badik Asal","Badik Bara","Badik Kabus","Badik Ular","Badik Senja","Badik Taufan","Badik Layar","Badik Purnama","Badik Kilat","Badik Lang","Pendekar Asal","Pendekar Bara","Pendekar Kabus","Pendekar Ular","Pendekar Senja","Pendekar Taufan","Pendekar Layar","Pendekar Purnama","Pendekar Kilat","Pendekar Lang","Baton","Tukul","Cota","Penyodok","Buluh","Tombak","Cangkul","Kayu hoki","Tongkat","Gada","Sepana","Linggis","Rantai","Galah","Dayung","Jaket","Kargo","But","Topi","Respirator","Beg galas","9 mm","5.56 mm","7.62 mm","Tolok 12","Bom lontar","Anak panah"];
-function nama49(i){return i<12?jenis[i]:label49[i-12]}
+const tahap50=['Biasa','Padu','Gangsa','Perak','Emas','Rare','Legenda','Platinum']
+function nama49(i){
+ if(i>=179)return label49[155+(i-179)%6]+' · '+tahap50[1+Math.floor((i-179)/6)]
+ return i<12?jenis[i]:label49[i-12]+(i>=167&&i<173?' · Biasa':'')
+}
 // Jika jawapan terputus, jangan benarkan barang yang sama digunakan sebelum menyemak lejar.
 // Hanya simpan nombor versi dan transaksi, tanpa menyimpan kata laluan atau inventori.
 let tertunda49=null,penghadang49=null
@@ -381,6 +404,9 @@ function beg39(){
  const milik=r.milik.map((v,n)=>v||([0,110,120].includes(n)&&!r.lepas49?.[n]&&!r.senjata36?.[n]))
  return {stok,tunai,beg,bakat37,niaga39:niaga39||0,kredit39:kredit39||0,beza39:beza39?.length===12?beza39:Array(12).fill(0),beza49:beza49?.length===167?beza49:Array(167).fill(0),
   slot,gear32,hias48,kain49,alat,baki,haus37,mod37,simpanan38,senjata,laras,terikat49,milik,
+  koleksi50:r.koleksi50?.length===42?r.koleksi50:Array(42).fill(0),
+  gred50:r.gred50?.length===6?r.gred50:Array(6).fill(0),
+  beza50:r.beza50?.length===42?r.beza50:Array(42).fill(0),
   barang36:r.barang36||[],senjata36:r.senjata36||[]}
 }
 function selaras39(d){
@@ -389,7 +415,8 @@ function selaras39(d){
  if(r.niaga39>asal.niaga39)window.pemainRN.SendMessage('Sentosa','Selaras39',JSON.stringify(r))
  const b=beg39()
  if(!b||b.niaga39!==r.niaga39||b.kredit39!==r.kredit39||b.beza39.some((v,i)=>v!==r.beza39[i])||
-  b.beza49.some((v,i)=>v!==r.beza49[i])||b.terikat49.some((v,i)=>v!==r.terikat49.includes(i)))return false
+  b.beza49.some((v,i)=>v!==r.beza49[i])||b.beza50.some((v,i)=>v!==(r.beza50?.[i]??0))||
+  b.terikat49.some((v,i)=>v!==r.terikat49.includes(i)))return false
  if(tertunda49&&!cocok49(d))return false;d.stok=b.stok;d.kupang=b.tunai;d.beg49=b;return true
 }
 
@@ -456,9 +483,9 @@ function niaga(d){
  if(!dekat()||!d.beg49){info(root,'Kunjungi Pedagang Misteri di Jalan Meranti untuk berdagang.');return}
  const beg=d.beg49,duit=n=>n.toLocaleString('ms-MY')+' Kupang'
  const senjata=i=>i>=12&&i<=166
- const kelas=i=>i<12?'Bekalan':i<167?'Senjata':i<170?'Pakaian':i<172?'Aksesori':i===172?'Beg':'Peluru'
+ const kelas=i=>i>=179?kelas(167+(i-179)%6):i<12?'Bekalan':i<167?'Senjata':i<170?'Pakaian':i<172?'Aksesori':i===172?'Beg':'Peluru'
  const stok=[]
- for(let i=0;i<=178;i++){
+ for(let i=0;i<=220;i++){
   const bil=bil49(beg,i)
   if(bil>0)stok.push({i,bil,haus:beg.haus37?.[i-12],mod:beg.mod37?.[i-12]})
  }
@@ -495,7 +522,9 @@ function niaga(d){
  @media(max-height:480px){#tel .pasar49 .baki49{margin:4px 0}#tel .pasar49 .item49{padding:8px 10px}}
  `)
  const baki=tag(muka,'div','','baki49')
- tag(baki,'b',duit(d.kupang));tag(baki,'span',jualan.length+' / 12 tawaran aktif')
+ const kini=ruang50(beg)
+ tag(baki,'b',duit(d.kupang));tag(baki,'span','Beg '+kini.petak+' / '+kini.had+' petak · '+(kini.berat/10).toFixed(1)+' / '+(kini.kg/10)+' kg');tag(baki,'span',jualan.length+' / 12 tawaran aktif')
+ if(kini.petak>kini.had||kini.berat>kini.kg)info(muka,'Beg terlebih muatan. Barang kekal selamat. Jual sebahagian atau pakai beg lebih besar sebelum membeli.')
  const mod=tag(muka,'div','','mod49'),tapis=tag(muka,'div','','tapis49')
  const cari=tag(tapis,'input'),kategori=tag(tapis,'select')
  cari.type='search';cari.autocomplete='off';cari.placeholder='Cari barang';cari.maxLength=60
@@ -515,6 +544,13 @@ function niaga(d){
   sahkan(teks,()=>{if(dekat())ubah(d,aksi,data);else{msg.textContent='Kembali ke kaunter untuk berdagang.';tel.scrollTop=0}})
  }
  function butiran(j){
+  if(j.i>=167&&j.i<173||j.i>=179){
+   const n=j.i<173?j.i-167:(j.i-179)%6,g=j.i<173?0:1+Math.floor((j.i-179)/6)
+   if(n<4)return 'Perlindungan +'+((n===0?2:1)+Math.floor(g/[3,4,6,3][n]))
+   if(n===4)return 'Mengurangkan jangkitan gigitan sebanyak '+(20+8*g)+'%'
+   const saiz=[20,24,30,36,42,48,54,60][g]
+   return saiz+' petak · '+saiz+' kg sebelum kemahiran dan naik taraf'
+  }
   if(!senjata(j.i))return ''
   const n=j.i-12,h=n<15?300:n<30?480:n<70?300:n<80?480:n<92?300:n<102?0:n<110?125:150
   const ciri=[]
@@ -562,7 +598,12 @@ function niaga(d){
   }
   const sendiri=tab49===2
   const milik=senjata(j.i)&&(beg.milik?.[j.i-12]||beg.terikat49?.[j.i-12])
-  const sebab=sendiri?'':milik?'Sudah dimiliki atau sedang dijual':d.kupang<j.harga?'Kupang tidak mencukupi':''
+  const stokSelepas=beg.stok.slice()
+  if(j.i<12)stokSelepas[j.i]+=j.bil
+  const selepas=ruang50(beg,stokSelepas,j)
+  const sebab=sendiri?'':milik?'Sudah dimiliki atau sedang dijual':d.kupang<j.harga?'Kupang tidak mencukupi':
+    selepas.petak>selepas.had?'Beg memerlukan '+(selepas.petak-selepas.had)+' petak lagi.':
+    selepas.berat>selepas.kg?'Had berat beg akan dilepasi.':''
   tag(r,'b',duit(j.harga))
   const teks=tajuk+' × '+j.bil+' pada harga '+duit(j.harga)
   btn(r,sendiri?'Batalkan':'Beli',()=>semak(sendiri?'Batalkan jualan '+teks+' dan pulangkan barang ke beg?':'Beli '+teks+'?',sendiri?'batal':'beli',{id:j.id}),!sebab,!sendiri)
