@@ -19,8 +19,9 @@ function dapat47(){
 }
 async function panggil47(path,opts={}){
  if(!/^\/api\/(sesi|tetapan|pasar38|awan38)$/.test(path)||!tetamu47)throw Error('Perlu sesi tetamu.');
- const headers=new Headers(opts.headers);headers.set('x-rn47',tetamu47);headers.set('apikey',rnHos47.awam);
- return fetch(rnHos47.api+'/functions/v1/sentosa-rimba481/'+path.slice(5),{...opts,headers,redirect:'error',credentials:'omit'})
+ const headers=new Headers(opts.headers);headers.set('x-rn47',tetamu47);
+ headers.set('apikey',rnHos47.awam);
+ return fetch(rnHos47.api+'/functions/v1/sentosa-rimba49/'+path.slice(5),{...opts,headers,redirect:'error',credentials:'omit'})
 }
 // Medan aksesori wujud pada peranti. Pelayan sedia ada mengesahkan rekod v47.
 function asing48(data){
@@ -29,7 +30,7 @@ function asing48(data){
  const h=r.hias48;
  if(h!=null&&(!Array.isArray(h)||![0,3].includes(h.length)||!h.every((v,i)=>v===-1||v===158+i)))throw Error('Semak pilihan aksesori sebelum menyimpan.');
  const rupa={hias48:h||[],migrasi48:r.migrasi48===true};
- delete r.hias48;delete r.migrasi48;
+ // v49 menyimpan slot bersama hak milik di awan.
  return {data:JSON.stringify(r),rupa};
 }
 function kunciRupa48(){return 'sentosa.aksesori48.'+profil31}
@@ -41,7 +42,7 @@ function simpanRupa48(d,rupa){
  }catch{return false}
 }
 function padanAwan48(d){
- if(!d.versi||!d.data)return d.data;
+ if(!d.versi||!d.data||Array.isArray(JSON.parse(d.data).hias48))return d.data;
  try{
   const s=JSON.parse(localStorage.getItem(kunciRupa48()));
   if(!s||s.versi!==d.versi||s.masa!==d.masa||!Number.isSafeInteger(s.masa))return d.data;
@@ -74,7 +75,7 @@ el('kota').onclick=async e=>{
  'use strict';
 const statusRN=el('status');
 function gagal(msg){el("cuba48").hidden=false;el('muat').hidden=false;statusRN.textContent='Permainan tidak dapat dibuka. Pastikan WebGL 2 tersedia dan muat semula halaman.';console.error(msg)}
-const sumber=window.failRN||{dataUrl:'Dunia.data.unityweb?v=48.1',frameworkUrl:'Dunia.framework.js.unityweb?v=48.1',codeUrl:'Dunia.wasm.unityweb?v=48.1'};
+const sumber=window.failRN||{dataUrl:'Dunia.data.unityweb?v=49',frameworkUrl:'Dunia.framework.js.unityweb?v=49',codeUrl:'Dunia.wasm.unityweb?v=49'};
 const tetap29=location.search.includes("penuh"),rendah29=location.search.includes("ringan");
 let skala29=tetap29?Math.min(2,devicePixelRatio):rendah29?.72:matchMedia("(pointer:coarse)").matches?.8:1;
 function saiz29(){let hMin=playing?(tetap29?540:Math.round(385+155*Math.max(0,Math.min(1,(skala29-.67)/.33)))):670;const skrin=Math.max(1,canvas.clientHeight),asas=Math.min(1.85,Math.max(1.5,devicePixelRatio),540/skrin);let k=playing?(tetap29?skala29:Math.max(.78,Math.min(1.65,hMin/skrin),Math.max(1,asas)*skala29)):Math.max(1,Math.min(2,Math.max(!tetap29&&skrin>=620?1.22:1.5,devicePixelRatio,670/skrin)));let w=2*Math.round(canvas.clientWidth*k/2),h=2*Math.round(canvas.clientHeight*k/2);if(w&&h&&(canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h}}
@@ -104,7 +105,7 @@ if(location.protocol!=='file:'){
  const d=await a.json()
  if(d.versi)salinan39=padanAwan48(d)
  }catch(e){
- if(!tempatan31){el('beritaGM').textContent='Awan tidak dapat dicapai. Simpanan peranti digunakan.';}
+ el('beritaGM').textContent='Awan tidak dapat dicapai. Semak simpanan dahulu.';salinan39='ralat';
  }
 }
 u.SendMessage('Sentosa','Masuk39',salinan39)
@@ -200,7 +201,7 @@ el('borangGM').onsubmit=async e=>{
 }
 
 window.rnHal38=x=>{tabTel=x;paparan();panel.scrollTop=0};function paparan(){lihat('dalam38',['pasar38','klan38','awan38'].includes(tabTel));for(const i of ['pasar38','klan38','awan38'])el(i).setAttribute('aria-pressed',String(i===tabTel));
- el('tel').querySelector('h3').textContent=tabTel==='gm'&&adaGM?'Panel GM':tabTel==='pasar38'?'Lot 09   /   Jalan Meranti':'RimbaChat';
+ el('tel').querySelector('h3').textContent=tabTel==='gm'&&adaGM?'Panel GM':tabTel==='pasar38'?'Pasar pemain   /   Lot 09':'RimbaChat';
  if(!profil31){if(kebalAktif)modKebal(false);adaGM=false;versiGM=-1}lihat("masukGM",!!profil31&&adaGM);lihat("panelGM",tabTel==="gm"&&!!profil31&&adaGM);
  lihat('daerahTel',tabTel==='daerah');lihat('panduan24',tabTel==='buku');lihat('logTel',(tabTel==='awan'||tabTel==='klan')&&!sesi);lihat('simpananTel',tabTel==='awan'&&!!sesi);lihat('kumpulanTel',tabTel==='klan'&&!!sesi)
 }
@@ -258,7 +259,7 @@ aksi('hantarTel',()=>{let t=el('teksTel').value.trim();if(t){kirim(t);el('teksTe
 aksi('sosTel',()=>kirim(null))
 aksi('senyapTel',()=>{bisu=!bisu;papar('senyapTel',bisu?'Aktifkan mesej':'Senyapkan daerah')})
 })()
-;(()=>{const buku=[["Dunia yang kekal","Tekan P untuk tukar perspektif dan U untuk membina kem dengan 3 kayu dan 1 besi di tanah lapang. Buka Ikhtiar dengan Y atau butang di atas. Pilih Masuk kempen di pos untuk mengikuti kisah Suri. Simpanan peranti dikemas kini di kota dan dunia terbuka. Gunakan Telefon → Awan untuk membuat salinan sendiri.","Kedua-dua dunia menggunakan profil berasingan. Kem peribadi dan stor klan diurus berasingan."],["Hari pertama di Dusun Tualang","Pilih jantina, muka, rambut, saiz, misai atau janggut, cermin mata, pakaian dan kerjaya. Pemain lama terus menyambung watak.","Cari khemah berbendera merah. Kalahkan semua 2 hingga 7 penyamun bersenjata, kemudian dekati peti dan tekan E atau Guna. Setiap pemain boleh mengambil barang sekali. Peti dunia terbuka kekal selama 100 saat."],["Tutorial dan buku panduan","Pilih Panduan atau Panduan 24 bab di menu utama. Mulakan kempen di Gerbang Utara dan cari peti jingga.","Selepas mencipta watak, ikuti latihan di Dusun Tualang atau langkau untuk terus ke dunia terbuka."],["Peta 13 × 13 km","Tekan M untuk peta dan arah perjalanan. Teroka sendiri atau ikuti SOS harian. Untuk membantu mangsa, bawa balutan ke kereta di utara pos bertanda. Kawasan sekitar dimuatkan semasa anda bergerak. Peti udara ditanda ungu.","Dekati pintu untuk membukanya. Tekan E atau Guna untuk panggil lif. Tunggu, tekan lagi untuk masuk dan sekali lagi untuk panel. Pilih tingkat, tunggu lif tiba dan tekan E untuk keluar. Di tangga pos tekan E kemudian tahan W atau Guna."],["Kota Sentosa dan cahaya Sentinel","Di Jalan Meranti, masuk melalui ruang tengah kedai dan tekan E di rak. Pilih satu barang, satu timbunan atau Ambil semua. Baki kekal pada rak watak anda hingga jam 5 pagi dalam permainan. Cari ubat di hospital, komponen di bengkel dan peluru di pos pertahanan.","Gangguan bekalan Sentinel oleh GM belum tersedia."],["Orang asing, rakan dan Klan","Buka Telefon → Klan di darat di luar zon selamat. Daftarkan tapak atau masukkan kod jemputan. Dekati tanda kem dalam jarak 8 m untuk mengurus stok.","Pangkat, pakatan dan pengurusan ahli terperinci belum tersedia."],["Suara, telefon dan bantuan","Gunakan Telefon → Daerah untuk mesej atau lokasi SOS. Kongsi kod jemputan klan hanya dengan rakan yang dipercayai.","Tiada sembang suara langsung mengikut jarak."],["Beg dan slot","Tekan Tab atau sentuh Beg. Seret item ke slot sepadan atau pilih Pakai. Pilih Simpan ke beg untuk menanggalkan. Buka Pilih Watak untuk menukar rupa.","Tekan 1, 2 atau 3 untuk memilih senjata. Naik taraf beg di Jahitan Salmah."],["Apa yang dibawa ke luar kota","Beli di kedai senjata dalam zon selamat selepas cukup Kupang dan tewaskan zombi. Gunakan slot 1–3 dan tekan R untuk isi peluru. Ada lapan tahap. Legenda dan Platinum hanya berpeluang diperoleh melalui kem, bos dan peti udara.","155 senjata dalam 12 kategori menggunakan enam kumpulan peluru. Gunakan Meja kerja di kedai senjata untuk membaiki senjata dengan besi. Senjata yang serasi boleh dipasang pejera optik, peredam bunyi dan kelopak besar. Keadaan 25% atau kurang melambatkan serangan."],["Jangkitan, kematian dan hidup semula","Di luar zon selamat, PvP aktif jika dibenarkan GM. Apabila mati, bekalan, senjata milik pemain, peluru, perisai dan tunai masuk ke beg jingga jika tetapan jatuh aktif. Tekan E atau Guna dekat beg. Kematian seterusnya mengumpulkan barang di lokasi terbaru.","Tiada zombi menyerupai pemain atau rampasan oleh pemain lain."],["Kesihatan dan kecemasan","Tab untuk minum, makan dan guna penawar. Q untuk balut luka. Pilih Ikhtiar dan Bekalan untuk menghasilkan pembalut, makanan, alat ganti dan penawar menggunakan bahan yang dibawa.","Rawatan setiap anggota dan bantuan ambulans belum tersedia."],["Ancaman di luar tembok","Pelari pantas tetapi rapuh. Perayau biasa berkeliaran bersama Pemburu, Perisai dan Gergasi. Zombi menjejak langkah, enjin dan tembakan. Tunduk untuk mengurangkan bunyi. Tembakan berturut-turut boleh menarik gelombang tambahan. Beralih dari lokasi bunyi untuk mengelak serbuan.","Awasi mutasi bersayap, zombi berkapak dan askar upahan. Zombi lebih kuat pada waktu malam."],["Rumah, tanah dan utiliti","Tekan U atau Kem di tanah lapang. Sediakan 3 kayu dan 1 besi untuk lantai. Naik taraf di Bahan Binaan Jati. Tekan Kem semula untuk menjejaknya.","Satu tapak peribadi. Untuk bunker, lengkapkan kem hingga tahap 5 dan sediakan 3 kayu, 5 besi dan 2 alat ganti."],["Serbuan dan perlindungan harta","Hidupkan penjana untuk mengelakkan kerosakan semasa Malam Berdarah. Baiki kem di pos dengan kayu. Dekati pintu aras bawah di luar zon selamat. Buka Ikhtiar dan pilih Benteng. Sediakan 3 kayu dan 1 besi. Hos mengurus satu benteng yang boleh dipecahkan zombi.","Serbuan melibatkan stok klan dalam talian sahaja. Had asal ialah 10% dengan perlindungan 24 jam selepas serbuan. GM boleh melaras had."],["Dari penjaja kepada pemilik lot","Di kota pilih Rumah → Urus gerai makanan. Tapak berharga 2,000 Kupang. Bekalkan ikan dan hasil kebun. Kutip hasil di gerai.","Jualan berjalan semasa bermain sahaja. Tiada pelan lot tersuai."],["Ekonomi yang digerakkan pemain","Cari papan tanda di Jalan Meranti. Tekan C di dalam premis untuk urusan khusus di situ. Tab membuka beg.","Cari Pedagang Misteri di lot 09. Tekan C di dalam kedai. Pilih barang daripada beg dan tetapkan jumlah harga dalam Kupang."],["Urus niaga, kerja dan kepercayaan","Tekan K untuk kontrak bekalan. Terima satu, dapatkan dua unit barang dan serah di pos yang ditetapkan.","Pasar pemain memegang barang sehingga dibeli atau dibatalkan. Penjual menerima Kupang walaupun di luar talian."],["Kerjaya dan 30 kemahiran","Pilih satu daripada tiga halaman dalam menu K. Setiap kontrak selesai menambah tiga mata dalam bidangnya. Setiap 20 peningkatan memberi satu mata. Buka Ikhtiar dan pilih Kemahiran untuk menambah muatan beg, meningkatkan rawatan, menjimatkan petrol dan banyak lagi.","30 bidang mempunyai kontrak bekalan. Sebahagian latihan seperti menyelam belum lengkap."],["Ladang, hidupan dan teman","Pergi ke Pusat Hidupan Liar untuk enam habitat. Dekati haiwan dalam jarak 18 meter untuk merekod penemuan. Berhenti di laut dan tekan E untuk memancing. Tekan E sekali lagi ketika ikan menyambar.","60 spesies menggunakan beberapa bentuk asas. Pergerakan haiwan disimulasikan pada peranti sendiri. Pembiakan dan anjing peliharaan belum tersedia."],["Kenderaan dan perjalanan","Cari kenderaan terbiar dan dekati untuk membaikinya dengan 2 alat ganti, 2 besi dan 1 petrol. Tekan V untuk naik atau turun. Berhenti untuk memindahkan barang.","Lokasi parkir, minyak dan muatan disimpan mengikut kenderaan."],["Musim, berita dan kehidupan sosial","Siang 25 minit, malam 15 minit. Masa dan cuaca mengikut pelayan. Bersedia menghadapi langit mendung, hujan dan ribut.","Musim, berita dan sukan belum lengkap."],["Tetapan dunia","Sesi percubaan menggunakan tetapan dunia yang sama untuk semua pemain.","Panel GM laman asal kekal berasingan."],["Sasaran grafik dan bunyi","Menu utama / Tetapan / Sinematik untuk tetapan tertinggi. Hidupkan paparan kadar bingkai dan turunkan kualiti jika tersangkut. Bunyi dan kelantangan boleh dilaras di atas.","Visual masih bergaya 3D. Perincian fotorealistik dan prestasi telefon belum disahkan."],["Keputusan sebelum pembangunan","","Bab ini ialah keputusan reka bentuk. Had rampasan, ekonomi, kos dan sasaran pemain serentak belum dimuktamadkan."]]
+;(()=>{const buku=[["Dunia yang kekal","Tekan P untuk tukar perspektif dan U untuk membina kem dengan 3 kayu dan 1 besi di tanah lapang. Buka Ikhtiar dengan Y atau butang di atas. Pilih Masuk kempen di pos untuk mengikuti kisah Suri. Simpanan peranti dikemas kini di kota dan dunia terbuka. Gunakan Telefon → Awan untuk membuat salinan sendiri.","Kedua-dua dunia menggunakan profil berasingan. Kem peribadi dan stor klan diurus berasingan."],["Hari pertama di Dusun Tualang","Pilih jantina, muka, rambut, saiz, misai atau janggut, cermin mata, pakaian dan kerjaya. Pemain lama terus menyambung watak.","Cari khemah berbendera merah. Kalahkan semua 2 hingga 7 penyamun bersenjata, kemudian dekati peti dan tekan E atau Guna. Setiap pemain boleh mengambil barang sekali. Peti dunia terbuka kekal selama 100 saat."],["Tutorial dan buku panduan","Pilih Panduan atau Panduan 24 bab di menu utama. Mulakan kempen di Gerbang Utara dan cari peti jingga.","Selepas mencipta watak, ikuti latihan di Dusun Tualang atau langkau untuk terus ke dunia terbuka."],["Peta 13 × 13 km","Tekan M untuk peta dan arah perjalanan. Teroka sendiri atau ikuti SOS harian. Untuk membantu mangsa, bawa balutan ke kereta di utara pos bertanda. Kawasan sekitar dimuatkan semasa anda bergerak. Peti udara ditanda ungu.","Dekati pintu untuk membukanya. Tekan E atau Guna untuk panggil lif. Tunggu, tekan lagi untuk masuk dan sekali lagi untuk panel. Pilih tingkat, tunggu lif tiba dan tekan E untuk keluar. Di tangga pos tekan E kemudian tahan W atau Guna."],["Kota Sentosa dan cahaya Sentinel","Di Jalan Meranti, masuk melalui ruang tengah kedai dan tekan E di rak. Pilih satu barang, satu timbunan atau Ambil semua. Baki kekal pada rak watak anda hingga jam 5 pagi dalam permainan. Cari ubat di hospital, komponen di bengkel dan peluru di pos pertahanan.","Gangguan bekalan Sentinel oleh GM belum tersedia."],["Orang asing, rakan dan Klan","Buka Telefon → Klan di darat di luar zon selamat. Daftarkan tapak atau masukkan kod jemputan. Dekati tanda kem dalam jarak 8 m untuk mengurus stok.","Pangkat, pakatan dan pengurusan ahli terperinci belum tersedia."],["Suara, telefon dan bantuan","Gunakan Telefon → Daerah untuk mesej atau lokasi SOS. Kongsi kod jemputan klan hanya dengan rakan yang dipercayai.","Tiada sembang suara langsung mengikut jarak."],["Beg dan slot","Tekan Tab atau sentuh Beg. Seret item ke slot sepadan atau pilih Pakai. Pilih Simpan ke beg untuk menanggalkan. Watak hanya dipilih ketika mula bermain. Pakaian dan kelengkapan boleh ditukar.","Tekan 1, 2 atau 3 untuk memilih senjata. Naik taraf beg di Jahitan Salmah."],["Apa yang dibawa ke luar kota","Beli di kedai senjata dalam zon selamat selepas cukup Kupang dan tewaskan zombi. Gunakan slot 1–3 dan tekan R untuk isi peluru. Ada lapan tahap. Legenda dan Platinum hanya berpeluang diperoleh melalui kem, bos dan peti udara.","155 senjata dalam 12 kategori menggunakan enam kumpulan peluru. Gunakan Meja kerja di kedai senjata untuk membaiki senjata dengan besi. Senjata yang serasi boleh dipasang pejera optik, peredam bunyi dan kelopak besar. Keadaan 25% atau kurang melambatkan serangan."],["Jangkitan, kematian dan hidup semula","Di luar zon selamat, PvP aktif jika dibenarkan GM. Apabila mati, bekalan, senjata milik pemain, peluru, perisai dan tunai masuk ke beg jingga jika tetapan jatuh aktif. Tekan E atau Guna dekat beg. Kematian seterusnya mengumpulkan barang di lokasi terbaru.","Tiada zombi menyerupai pemain atau rampasan oleh pemain lain."],["Kesihatan dan kecemasan","Tab untuk minum, makan dan guna penawar. Q untuk balut luka. Pilih Ikhtiar dan Bekalan untuk menghasilkan pembalut, makanan, alat ganti dan penawar menggunakan bahan yang dibawa.","Rawatan setiap anggota dan bantuan ambulans belum tersedia."],["Ancaman di luar tembok","Pelari pantas tetapi rapuh. Perayau biasa berkeliaran bersama Pemburu, Perisai dan Gergasi. Zombi menjejak langkah, enjin dan tembakan. Tunduk untuk mengurangkan bunyi. Tembakan berturut-turut boleh menarik gelombang tambahan. Beralih dari lokasi bunyi untuk mengelak serbuan.","Awasi mutasi bersayap, zombi berkapak dan askar upahan. Zombi lebih kuat pada waktu malam."],["Rumah, tanah dan utiliti","Tekan U atau Kem di tanah lapang. Sediakan 3 kayu dan 1 besi untuk lantai. Naik taraf di Bahan Binaan Jati. Tekan Kem semula untuk menjejaknya.","Satu tapak peribadi. Untuk bunker, lengkapkan kem hingga tahap 5 dan sediakan 3 kayu, 5 besi dan 2 alat ganti."],["Serbuan dan perlindungan harta","Hidupkan penjana untuk mengelakkan kerosakan semasa Malam Berdarah. Baiki kem di pos dengan kayu. Dekati pintu aras bawah di luar zon selamat. Buka Ikhtiar dan pilih Benteng. Sediakan 3 kayu dan 1 besi. Hos mengurus satu benteng yang boleh dipecahkan zombi.","Serbuan melibatkan stok klan dalam talian sahaja. Had asal ialah 10% dengan perlindungan 24 jam selepas serbuan. GM boleh melaras had."],["Dari penjaja kepada pemilik lot","Di kota pilih Rumah → Urus gerai makanan. Tapak berharga 2,000 Kupang. Bekalkan ikan dan hasil kebun. Kutip hasil di gerai.","Jualan berjalan semasa bermain sahaja. Tiada pelan lot tersuai."],["Ekonomi yang digerakkan pemain","Cari papan tanda di Jalan Meranti. Tekan C di dalam premis untuk urusan khusus di situ. Tab membuka beg.","Di Lot 09, tekan C untuk menjual barang kepada pemain lain. Tekan M dan jejak gerai ungu di utara untuk membeli stok rawak atau menjual terus kepada pedagang luar. PvP aktif di luar zon selamat."],["Urus niaga, kerja dan kepercayaan","Tekan K untuk kontrak bekalan. Terima satu, dapatkan dua unit barang dan serah di pos yang ditetapkan.","Pasar pemain memegang barang sehingga dibeli atau dibatalkan. Penjual menerima Kupang walaupun di luar talian."],["Kerjaya dan 30 kemahiran","Pilih satu daripada tiga halaman dalam menu K. Setiap kontrak selesai menambah tiga mata dalam bidangnya. Setiap 20 peningkatan memberi satu mata. Buka Ikhtiar dan pilih Kemahiran untuk menambah muatan beg, meningkatkan rawatan, menjimatkan petrol dan banyak lagi.","30 bidang mempunyai kontrak bekalan. Sebahagian latihan seperti menyelam belum lengkap."],["Ladang, hidupan dan teman","Pergi ke Pusat Hidupan Liar untuk enam habitat. Dekati haiwan dalam jarak 18 meter untuk merekod penemuan. Berhenti di laut dan tekan E untuk memancing. Tekan E sekali lagi ketika ikan menyambar.","60 spesies menggunakan beberapa bentuk asas. Pergerakan haiwan disimulasikan pada peranti sendiri. Pembiakan dan anjing peliharaan belum tersedia."],["Kenderaan dan perjalanan","Cari kenderaan terbiar dan dekati untuk membaikinya dengan 2 alat ganti, 2 besi dan 1 petrol. Tekan V untuk naik atau turun. Berhenti untuk memindahkan barang.","Lokasi parkir, minyak dan muatan disimpan mengikut kenderaan."],["Musim, berita dan kehidupan sosial","Siang 25 minit, malam 15 minit. Masa dan cuaca mengikut pelayan. Bersedia menghadapi langit mendung, hujan dan ribut.","Musim, berita dan sukan belum lengkap."],["Tetapan dunia","Sesi percubaan menggunakan tetapan dunia yang sama untuk semua pemain.","Panel GM laman asal kekal berasingan."],["Sasaran grafik dan bunyi","Menu utama / Tetapan / Sinematik untuk tetapan tertinggi. Hidupkan paparan kadar bingkai dan turunkan kualiti jika tersangkut. Bunyi dan kelantangan boleh dilaras di atas.","Visual masih bergaya 3D. Perincian fotorealistik dan prestasi telefon belum disahkan."],["Keputusan sebelum pembangunan","","Bab ini ialah keputusan reka bentuk. Had rampasan, ekonomi, kos dan sasaran pemain serentak belum dimuktamadkan."]]
 let b=el('buku24'),carian=el('cari24')
 function lukis(){b.replaceChildren();let q=carian.value.toLowerCase();buku.forEach(([tajuk,cara,had],i)=>{if(![tajuk,cara,had,i+1].join(' ').toLowerCase().includes(q))return;let d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p'),h=document.createElement('small');s.textContent=String(i+1).padStart(2,'0')+'   '+tajuk;s.style.cssText='font-weight:700;padding:10px 0;cursor:pointer;color:#88f2db;border-top:1px solid #35545d';p.textContent=cara;h.textContent=had;h.style.cssText='color:#f8ce92;margin-bottom:10px';d.append(s,p,h);d.open=!!q;b.append(d)})}
 carian.oninput=lukis;lukis()})();
@@ -298,24 +299,101 @@ let pusing=0,sibuk=false,tab='',lokasi=[],cap='',tarikh=0,memuat=false,semak=0
 window.rnPulih38=()=>{if(tel.open&&tab==='awan38'){root.replaceChildren();tag(root,'b',nama(window.rnSimpanan));msg.textContent='Simpanan dipulihkan. Tutup telefon untuk sambung.';tel.scrollTop=0}}
 window.rnStor38=async()=>{if(!tel.open){await el('telefon').onclick();if(tel.open)buka('klan38')}}
 window.rnNiaga39=()=>{
- if(!sedia28||!pos38.kedai||pos38.kunci||tel.open)return
+ if(!sedia28||!pos38.kedai||!pos38.bebas||pos38.kunci||tel.open)return
  document.exitPointerLock?.();clearPad()
  window.pemainRN.SendMessage('Sentosa','Telefon','buka')
  tel.showModal();tel.dataset.lot='09';buka('pasar38')
 }
+// ID 0–11 bekalan, 12–166 senjata, 167–172 pakaian dan 173–178 peluru.
+function aktif49(n){
+ return n<30?0:n<55?1:n<70?2:n<80?1:n<92?3:n<102?4:n<110?5:0
+}
+function bil49(b,i){
+ if(i<12)return b.stok[i]
+ if(i<167){
+  const n=i-12
+  return b.milik[n]&&!b.slot.includes(n)&&!b.senjata36?.[n]&&!b.terikat49?.[n]?1:0
+ }
+ if(i<173){
+  const n=i-167
+  if(b.barang36?.length===12)return 0
+  const pakai=n<3?b.gear32[n+2]:b.hias48[n-3]
+  return Math.max(0,b.kain49[n]-(pakai===155+n?1:0))
+ }
+ return i-173===aktif49(b.alat)?b.baki:b.simpanan38[i-173]
+}
+
+
+const label49=["Kancil Asal","Kancil Bara","Kancil Kabus","Kancil Ular","Kancil Senja","Kancil Taufan","Kancil Layar","Kancil Purnama","Kancil Kilat","Kancil Lang","Kancil Bayu","Kancil Ribut","Kancil Helang","Kancil Rimba","Kancil Diraja","Tiong Asal","Tiong Bara","Tiong Kabus","Tiong Ular","Tiong Senja","Tiong Taufan","Tiong Layar","Tiong Purnama","Tiong Kilat","Tiong Lang","Tiong Bayu","Tiong Ribut","Tiong Helang","Tiong Rimba","Tiong Diraja","Rajawali Asal","Rajawali Bara","Rajawali Kabus","Rajawali Ular","Rajawali Senja","Rajawali Taufan","Rajawali Layar","Rajawali Purnama","Rajawali Kilat","Rajawali Lang","Rajawali Bayu","Rajawali Ribut","Rajawali Helang","Rajawali Rimba","Rajawali Diraja","Rajawali Timur","Rajawali Merah","Rajawali Utara","Rajawali Malam","Rajawali Duri","Rajawali Ombak","Rajawali Rusa","Rajawali Badai","Rajawali Delta","Rajawali Wira","Belatuk Asal","Belatuk Bara","Belatuk Kabus","Belatuk Ular","Belatuk Senja","Belatuk Taufan","Belatuk Layar","Belatuk Purnama","Belatuk Kilat","Belatuk Lang","Belatuk Bayu","Belatuk Ribut","Belatuk Helang","Belatuk Rimba","Belatuk Diraja","Tenggiling Asal","Tenggiling Bara","Tenggiling Kabus","Tenggiling Ular","Tenggiling Senja","Tenggiling Taufan","Tenggiling Layar","Tenggiling Purnama","Tenggiling Kilat","Tenggiling Lang","Guruh Asal","Guruh Bara","Guruh Kabus","Guruh Ular","Guruh Senja","Guruh Taufan","Guruh Layar","Guruh Purnama","Guruh Kilat","Guruh Lang","Guruh Bayu","Guruh Ribut","Tempua Asal","Tempua Bara","Tempua Kabus","Tempua Ular","Tempua Senja","Tempua Taufan","Tempua Layar","Tempua Purnama","Tempua Kilat","Tempua Lang","Serunai Asal","Serunai Bara","Serunai Kabus","Serunai Ular","Serunai Senja","Serunai Taufan","Serunai Layar","Serunai Purnama","Meranti Asal","Meranti Bara","Meranti Kabus","Meranti Ular","Meranti Senja","Meranti Taufan","Meranti Layar","Meranti Purnama","Meranti Kilat","Meranti Lang","Badik Asal","Badik Bara","Badik Kabus","Badik Ular","Badik Senja","Badik Taufan","Badik Layar","Badik Purnama","Badik Kilat","Badik Lang","Pendekar Asal","Pendekar Bara","Pendekar Kabus","Pendekar Ular","Pendekar Senja","Pendekar Taufan","Pendekar Layar","Pendekar Purnama","Pendekar Kilat","Pendekar Lang","Baton","Tukul","Cota","Penyodok","Buluh","Tombak","Cangkul","Kayu hoki","Tongkat","Gada","Sepana","Linggis","Rantai","Galah","Dayung","Jaket","Kargo","But","Topi","Respirator","Beg galas","9 mm","5.56 mm","7.62 mm","Tolok 12","Bom lontar","Anak panah"];
+function nama49(i){return i<12?jenis[i]:label49[i-12]}
+// Jika jawapan terputus, jangan benarkan barang yang sama digunakan sebelum menyemak lejar.
+// Hanya simpan nombor versi dan transaksi, tanpa menyimpan kata laluan atau inventori.
+let tertunda49=null,penghadang49=null
+const kunciTertunda49=()=>'sentosa.resit49.'+profil31
+function halang49(){
+ if(!window.HTMLDialogElement||!tel.matches('dialog')||penghadang49)return
+ const d=document.createElement('dialog');penghadang49=d
+ d.style.cssText='max-width:min(400px,85vw);padding:24px;background:#122027;color:#fff;border:1px solid #c69046;border-radius:12px;font:600 18px system-ui'
+ d.addEventListener('cancel',e=>e.preventDefault())
+ const p=document.createElement('p');p.textContent='Menyemak resit dengan pedagang. Barang dan Kupang akan diselaraskan dahulu.';d.append(p)
+ const b=document.createElement('button');b.textContent='Semak semula';b.onclick=()=>{tarikh=0;daerah()};d.append(b)
+ document.body.append(d);d.showModal()
+}
+function bacaTertunda49(){
+ if(tertunda49!==null||!profil31)return
+ try{tertunda49=JSON.parse(localStorage.getItem(kunciTertunda49()))||false}catch{tertunda49=false}
+ if(tertunda49)halang49()
+}
+function mulaTertunda49(isi){
+ if(!tel.matches('dialog'))return
+ bacaTertunda49()
+ if(tertunda49)throw Error('Tunggu pengesahan jualan sebelumnya.')
+ const t={versi:isi.asal,niaga:isi.beg.niaga39}
+ localStorage.setItem(kunciTertunda49(),JSON.stringify(t))
+ tertunda49=t;semak++;halang49()
+}
+function tamatTertunda49(){
+ if(!tertunda49)return
+ localStorage.removeItem(kunciTertunda49())
+ tertunda49=false
+ if(penghadang49){penghadang49.close();penghadang49.remove();penghadang49=null}
+}
+function cocok49(d){
+ if(d.versi<=tertunda49.versi&&d.resit.niaga39<=tertunda49.niaga){
+  // Apabila jawapan hilang, semak semula dalam urutan yang dilindungi oleh ETag.
+  if(!tertunda49.semak){
+   tertunda49.semak=true
+   panggil47('/api/pasar38',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({aksi:'semak49',asal:d.versi}),signal:AbortSignal.timeout(15000)})
+    .then(async a=>{if(a.ok)selaras39(await a.json())}).catch(()=>{}).finally(()=>{if(tertunda49)tertunda49.semak=false;tarikh=0})
+  }
+  return false
+ }
+ tamatTertunda49();return true
+}
+
 function beg39(){
  if(!sedia28||!window.rnSimpanan)return null
- const {stok,tunai,beg,bakat37,niaga39,kredit39,beza39}=JSON.parse(window.rnSimpanan)
- return {stok,tunai,beg,bakat37,niaga39:niaga39||0,kredit39:kredit39||0,beza39:beza39?.length===12?beza39:Array(12).fill(0)}
+ const r=JSON.parse(window.rnSimpanan)
+ const {stok,tunai,beg,bakat37,niaga39,kredit39,beza39,beza49,slot,gear32,hias48,kain49,alat,baki,haus37,mod37,simpanan38,senjata,laras}=r
+ if(!kain49||kain49.length!==6||!r.milik||r.milik.length!==155)return null
+ const terikat49=Array(155).fill(false)
+ for(const n of r.terikat49||[])terikat49[n]=true
+ const milik=r.milik.map((v,n)=>v||([0,110,120].includes(n)&&!r.lepas49?.[n]&&!r.senjata36?.[n]))
+ return {stok,tunai,beg,bakat37,niaga39:niaga39||0,kredit39:kredit39||0,beza39:beza39?.length===12?beza39:Array(12).fill(0),beza49:beza49?.length===167?beza49:Array(167).fill(0),
+  slot,gear32,hias48,kain49,alat,baki,haus37,mod37,simpanan38,senjata,laras,terikat49,milik,
+  barang36:r.barang36||[],senjata36:r.senjata36||[]}
 }
 function selaras39(d){
- const asal=beg39()
- if(!asal||!d.resit)return false
- if(d.resit.niaga39>asal.niaga39)window.pemainRN.SendMessage('Sentosa','Selaras39',JSON.stringify(d.resit))
+ const asal=beg39(),r=d.resit
+ if(!asal||!r||r.beza49?.length!==167||!Array.isArray(r.terikat49))return false
+ if(r.niaga39>asal.niaga39)window.pemainRN.SendMessage('Sentosa','Selaras39',JSON.stringify(r))
  const b=beg39()
- if(b.niaga39!==d.resit.niaga39||b.kredit39!==d.resit.kredit39||b.beza39.some((v,i)=>v!==d.resit.beza39[i]))return false
- d.stok=b.stok;d.kupang=b.tunai;return true
+ if(!b||b.niaga39!==r.niaga39||b.kredit39!==r.kredit39||b.beza39.some((v,i)=>v!==r.beza39[i])||
+  b.beza49.some((v,i)=>v!==r.beza49[i])||b.terikat49.some((v,i)=>v!==r.terikat49.includes(i)))return false
+ if(tertunda49&&!cocok49(d))return false;d.stok=b.stok;d.kupang=b.tunai;d.beg49=b;return true
 }
+
+
 function petakan(d){
  const sen=d.klan?[{...d.klan,sendiri:true},...d.sasaran]:d.sasaran
  lokasi=sen.map(({x,z,id,sendiri})=>({id,x,z,sendiri:!!sendiri}))
@@ -330,6 +408,7 @@ function paparLokasi(){
 let masaCap=0
 async function daerah(){
  if(document.hidden)return
+ if(sedia28&&tertunda49===null)bacaTertunda49();
  paparLokasi()
  if(memuat||sibuk||Date.now()-tarikh<20000||!sedia28||location.protocol==='file:')return
  memuat=true;tarikh=Date.now()
@@ -366,31 +445,157 @@ function awan(d){
  const c=kad('Simpanan peribadi'),data=window.rnSimpanan
  tag(c,'b','Pada peranti');info(c,nama(data))
  tag(c,'b',d.versi?'Di awan · Versi '+d.versi:'Di awan');info(c,d.versi?nama(d.data)+' · '+masa(d.masa):'Belum ada salinan.')
- info(c,'Sesi tetamu terikat pada pelayar ini. Pilihan topi, respirator dan beg galas disimpan pada peranti ini.')
+ info(c,'Sesi tetamu terikat pada pelayar ini. Pakaian dan kelengkapan turut disimpan bersama beg.')
  const r=bar(c)
  btn(r,'Simpan ke awan',()=>sahkan('Simpan '+nama(data)+(d.versi?' untuk menggantikan '+nama(d.data):' untuk tetamu ini')+'?',()=>buka(tab,{asal:d.versi,data})),!!data,true)
  btn(r,'Pulihkan',()=>sahkan('Gantikan simpanan peranti ini dengan '+nama(d.data)+'? Salinan lama disandarkan pada peranti.',()=>{msg.textContent='Jika pemulihan gagal, kembali ke menu utama.';window.pemainRN.SendMessage('Sentosa','PulihAwan',padanAwan48(d))}),!!d.versi&&(!data||(JSON.parse(d.data).niaga39||0)>=(JSON.parse(data).niaga39||0)))
  if(sedia28)info(c,'Salinan yang lebih lama daripada urus niaga terakhir tidak boleh menggantikan beg semasa.')
 }
 function niaga(d){
- const kaunter=sedia28&&pos38.kedai&&!pos38.kunci
- const c=kad('Beg anda  /  '+d.kupang.toLocaleString('ms-MY')+' Kupang')
- info(c,'Barang diambil terus daripada beg. Hasil jualan masuk ke baki Kupang yang sama walaupun anda di luar talian.')
- paparkan(c,d.stok)
- if(!kaunter)return
- else {
-  info(c,'Harga ialah jumlah untuk satu tawaran. Barang disimpan sehingga terjual atau dibatalkan.')
-  if(d.stok.some(v=>v>0)){
-   const a=kad('Jual terus daripada beg'),r=bar(a),i=barang(r,d.stok),bil=medan(r,'Bilangan','number',1),harga=medan(r,'Jumlah Kupang','number',10,100000)
-   btn(a,'Senaraikan barang',()=>{const n=+bil.value,j=+i.value,h=+harga.value;if(!bil.checkValidity()||!harga.checkValidity()||n<1||n>d.stok[j]||h<1){msg.textContent='Semak stok, bilangan dan jumlah harga.';tel.scrollTop=0;return}
-    sahkan('Senaraikan '+jenis[j]+' × '+n+' pada jumlah '+h+' Kupang?',()=>ubah(d,'jual',{i:j,bil:n,harga:h}))},true,true)
+ const dekat=()=>sedia28&&pos38.kedai&&!pos38.kunci
+ if(!dekat()||!d.beg49){info(root,'Kunjungi Pedagang Misteri di Jalan Meranti untuk berdagang.');return}
+ const beg=d.beg49,duit=n=>n.toLocaleString('ms-MY')+' Kupang'
+ const senjata=i=>i>=12&&i<=166
+ const kelas=i=>i<12?'Bekalan':i<167?'Senjata':i<170?'Pakaian':i<172?'Aksesori':i===172?'Beg':'Peluru'
+ const stok=[]
+ for(let i=0;i<=178;i++){
+  const bil=bil49(beg,i)
+  if(bil>0)stok.push({i,bil,haus:beg.haus37?.[i-12],mod:beg.mod37?.[i-12]})
+ }
+ const jualan=d.jualan.filter(j=>j.saya),pasar=d.jualan.filter(j=>!j.saya)
+ const senarai=[stok,pasar,jualan],pilihan=['Jual','Beli','Jualan saya']
+ const muka=tag(root,'div','','pasar49')
+ tag(muka,'style',`
+ #tel .pasar49{clear:both;--jingga:#ffac42;--tepi:#383d47;font-variant-numeric:tabular-nums}
+ #tel .pasar49 .baki49{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:8px 0}
+ #tel #dalam38 .pasar49 .baki49 b{color:var(--jingga);font-size:1.13em}
+ #tel .pasar49 .mod49{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:5px}
+ #tel #dalam38 .pasar49 button{margin:0;padding:8px 11px;line-height:1.18;min-width:0}
+ #tel #dalam38 .pasar49 .mod49 button{padding-inline:4px}
+ #tel #dalam38 .pasar49 button[aria-pressed=true]{color:#151310;background:var(--jingga);border-color:var(--jingga)}
+ #tel #dalam38 .pasar49 button[aria-pressed=false]{background:#24282f!important;color:#f4f5f7!important}
+ #tel .pasar49 .tapis49,#tel .pasar49 .harga49{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:7px;margin-top:7px}
+ #tel #dalam38 .pasar49 :is(input,select,label){min-width:0;min-height:44px;margin:0}
+ #tel #dalam38 .pasar49 input::placeholder{color:#bdc3ce}
+ #tel .pasar49 .item49{background:#1c1f25;border:1px solid var(--tepi);border-radius:9px;margin:7px 0;padding:12px}
+ #tel .pasar49 .item49:focus-within{border-color:var(--jingga)}
+ #tel .pasar49 .baris49{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+ #tel .pasar49 .butir49{flex:2 1 140px;min-width:0;overflow-wrap:anywhere}
+ #tel .pasar49 .baris49>button{flex:0 1 auto}
+ #tel .pasar49 .butir49>strong{display:block;color:white;line-height:1.2}
+ #tel #dalam38 .pasar49 .butir49 small{margin:3px 0 0;color:#ccd0d9}
+ #tel #dalam38 .pasar49 .butir49 .jenis49{color:#ffbe73;margin:0 0 4px;font-size:14px}
+ #tel .pasar49 .harga49{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);margin-top:10px;border-top:1px solid var(--tepi);padding-top:8px}
+ #tel .pasar49 .harga49 label:last-child{grid-column-end:-1}
+ #tel .pasar49 .harga49 label:only-child{grid-column:1/-1}
+ #tel .pasar49 .harga49+.bar38{margin-top:10px}
+ #tel #dalam38 .pasar49 :focus-visible{outline:2px solid #ffd5a2;outline-offset:2px}
+ #tel .pasar49 .kaki49{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px}
+ @media(max-width:440px){#tel[data-lot="09"]{padding-inline:10px}#tel .pasar49 .item49{padding:9px}#tel #dalam38 .pasar49 .tapis49 select{padding-inline:5px}}
+ @media(max-height:480px){#tel .pasar49 .baki49{margin:4px 0}#tel .pasar49 .item49{padding:8px 10px}}
+ `)
+ const baki=tag(muka,'div','','baki49')
+ tag(baki,'b',duit(d.kupang));tag(baki,'span',jualan.length+' / 12 tawaran aktif')
+ const mod=tag(muka,'div','','mod49'),tapis=tag(muka,'div','','tapis49')
+ const cari=tag(tapis,'input'),kategori=tag(tapis,'select')
+ cari.type='search';cari.autocomplete='off';cari.placeholder='Cari barang';cari.maxLength=60
+ cari.setAttribute('aria-label','Cari barang');kategori.setAttribute('aria-label','Tapis mengikut kategori')
+ for(const t of ['Semua','Bekalan','Senjata','Pakaian','Aksesori','Beg','Peluru'])tag(kategori,'option',t).value=t
+ const ringkas=tag(muka,'small'),isi=tag(muka,'div'),had=8
+ ringkas.setAttribute('aria-live','polite')
+ let tab49=pasar.length?1:0,hal=0,pilih=-1
+ const tukar=pilihan.map((t,i)=>btn(mod,t,()=>{
+  tab49=i;cari.value='';kategori.value='Semua';mula()
+ }))
+ function mula(){hal=0;pilih=-1;papar()}
+ cari.oninput=kategori.onchange=mula
+ function buangSah(){root.querySelector('[role=alert]')?.remove()}
+ function semak(teks,aksi,data){
+  if(!dekat()){msg.textContent='Kembali ke kaunter untuk berdagang.';tel.scrollTop=0;return}
+  sahkan(teks,()=>{if(dekat())ubah(d,aksi,data);else{msg.textContent='Kembali ke kaunter untuk berdagang.';tel.scrollTop=0}})
+ }
+ function butiran(j){
+  if(!senjata(j.i))return ''
+  const n=j.i-12,h=n<15?300:n<30?480:n<70?300:n<80?480:n<92?300:n<102?0:n<110?125:150
+  const ciri=[]
+  if(h&&Number.isInteger(j.haus))ciri.push('Keadaan '+Math.max(0,Math.min(100,Math.ceil(100*(h-j.haus)/h)))+'%')
+  const alat=['Pejera optik','Peredam bunyi','Kelopak besar'].filter((_,i)=>(j.mod&(9<<i))!==0)
+  if(alat.length)ciri.push(alat.join(', '))
+  return ciri.join(' · ')
+ }
+ function jual(k,j){
+  const hadBil=senjata(j.i)?1:Math.min(99,j.bil)
+  const ruang=tag(k,'div','','harga49')
+  const bil=hadBil>1?medan(ruang,'Bilangan','number',1,hadBil):null
+  const harga=medan(ruang,'Jumlah Kupang','number','',100000)
+  harga.placeholder='1 – 100 000';harga.required=true
+  if(bil)bil.required=true
+  const catat=tag(k,'small')
+  catat.setAttribute('aria-live','polite')
+  function ubahHarga(){
+   buangSah()
+   const n=bil?+bil.value:1,h=+harga.value
+   const ok=Number.isInteger(n)&&n>=1&&n<=hadBil&&Number.isInteger(h)&&h>=1&&h<=100000
+   catat.textContent=ok?nama49(j.i)+' × '+n+' · '+duit(h)+' untuk semua':bil&&!bil.checkValidity()?'Pilih 1 hingga '+hadBil+' unit.':'Tetapkan jumlah harga untuk satu tawaran.'
+   return ok?{i:j.i,bil:n,harga:h}:null
+  }
+  harga.oninput=ubahHarga;if(bil)bil.oninput=ubahHarga
+  ubahHarga()
+  const tindakan=bar(k)
+  btn(tindakan,'Kembali',()=>{pilih=-1;papar()})
+  btn(tindakan,'Senaraikan barang',()=>{
+   const v=ubahHarga()
+   if(!v){if(bil&&!bil.reportValidity())return;harga.reportValidity();return}
+   semak('Senaraikan '+nama49(j.i)+' × '+v.bil+' pada harga '+duit(v.harga)+'? Barang akan dikeluarkan daripada beg sehingga terjual atau dibatalkan.','jual',v)
+  },true,true)
+ }
+ function kadBarang(j){
+  const k=tag(isi,'div','','item49'),r=tag(k,'div','','baris49'),b=tag(r,'div','','butir49')
+  const tajuk=nama49(j.i),ciri=butiran(j)
+  tag(b,'small',kelas(j.i)+(tab49===0?' · Dalam beg × '+j.bil:''),'jenis49')
+  tag(b,'strong',tajuk+(tab49===0?'':' × '+j.bil))
+  if(ciri)info(b,ciri)
+  if(tab49===0){
+   if(pilih===j.i)jual(k,j)
+   else if(jualan.length<12)btn(r,'Pilih',()=>{pilih=j.i;papar()},true,true).setAttribute('aria-label','Jual '+tajuk)
+   return
+  }
+  const sendiri=tab49===2
+  const milik=senjata(j.i)&&(beg.milik?.[j.i-12]||beg.terikat49?.[j.i-12])
+  const sebab=sendiri?'':milik?'Sudah dimiliki atau sedang dijual':d.kupang<j.harga?'Kupang tidak mencukupi':''
+  tag(r,'b',duit(j.harga))
+  const teks=tajuk+' × '+j.bil+' pada harga '+duit(j.harga)
+  btn(r,sendiri?'Batalkan':'Beli',()=>semak(sendiri?'Batalkan jualan '+teks+' dan pulangkan barang ke beg?':'Beli '+teks+'?',sendiri?'batal':'beli',{id:j.id}),!sebab,!sendiri)
+    .setAttribute('aria-label',(sendiri?'Batalkan jualan ':'Beli ')+teks)
+  if(sebab)info(k,sebab)
+ }
+ function papar(){
+  buangSah();isi.replaceChildren()
+  tukar.forEach((e,i)=>e.setAttribute('aria-pressed',String(tab49===i)))
+  const q=cari.value.trim().toLowerCase()
+  const semua=senarai[tab49].filter(j=>(kategori.value==='Semua'||kelas(j.i)===kategori.value)&&(!q||(nama49(j.i)+' '+kelas(j.i)).toLowerCase().includes(q)))
+  const nasihat=tab49===0?jualan.length>=12?'Had 12 tawaran dicapai. Batalkan satu di Jualan saya.':'Simpan ke beg dahulu untuk menjual kelengkapan yang dipakai.':tab49===1?'Harga dipaparkan untuk keseluruhan tawaran.':'Hasil jualan masuk ke baki Kupang anda walaupun di luar talian.'
+  ringkas.textContent=semua.length+(tab49===0?' jenis barang':' tawaran')+' · '+nasihat
+  if(!semua.length){
+   const kosong=tag(isi,'div','','item49')
+   if(senarai[tab49].length){
+    info(kosong,'Tiada barang yang sepadan.')
+    btn(kosong,'Kosongkan tapisan',()=>{cari.value='';kategori.value='Semua';mula()})
+   }else info(kosong,['Belum ada barang yang boleh dijual dalam beg.','Pemain lain belum menyenaraikan barang.','Anda belum menyenaraikan barang.'][tab49])
+   return
+  }
+  semua.slice(hal*had,(hal+1)*had).forEach(kadBarang)
+  if(semua.length>had){
+   const kaki=tag(isi,'div','','kaki49')
+   function pindah(n){hal+=n;pilih=-1;papar();tel.scrollTop=0}
+   btn(kaki,'Sebelum',()=>pindah(-1),hal>0)
+   tag(kaki,'span',(hal+1)+' / '+Math.ceil(semua.length/had))
+   btn(kaki,'Seterusnya',()=>pindah(1),(hal+1)*had<semua.length)
   }
  }
- const a=kad('Tawaran pemain  /  '+d.jualan.length)
- if(!d.jualan.length)info(a,'Belum ada barang dijual.')
- for(const j of d.jualan){const r=bar(a),t=jenis[j.i]+' × '+j.bil+' · '+j.harga+' Kupang';tag(r,'span',t)
- btn(r,j.saya?'Batalkan jualan':'Beli',()=>sahkan((j.saya?'Batalkan jualan ':'Beli ')+t+'?',()=>ubah(d,j.saya?'batal':'beli',{id:j.id})),kaunter&&(j.saya||d.kupang>=j.harga),!j.saya)}
+ kategori.value='Semua';papar()
 }
+
 function klan(d){
  const p=pos38,luar=sedia28&&p.bebas&&!p.kunci&&p.x<=4010&&(Math.abs(p.x)>150||Math.abs(p.z)>150)&&(Math.abs(p.x)>75||Math.abs(p.z-500)>75)
  const jar=k=>Math.hypot(p.x-k.x,p.z-k.z)
@@ -429,12 +634,14 @@ async function buka(t,isi,nota=''){
  window.rnHal38(t);root.replaceChildren();msg.textContent='Menyemak rekod…'
  const laluan=t==='awan38'?'/api/awan38':'/api/pasar38'
  try{
+  if(t==='pasar38'&&isi)mulaTertunda49(isi);
   const salin=t==='awan38'&&isi?asing48(isi.data):null;
   if(salin)isi={...isi,data:salin.data};
   const a=await panggil47(laluan,isi?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isi),signal:AbortSignal.timeout(15000)}:{cache:'no-store',signal:AbortSignal.timeout(15000)})
   const d=await a.json()
-  const disimpan48=a.ok&&salin&&simpanRupa48(d,salin.rupa);
+  const disimpan48=a.ok&&!!salin;
   const sama=a.ok&&(t==='awan38'||selaras39(d))
+  if(t==='pasar38'&&isi&&a.status>=400&&a.status<500)tamatTertunda49();
   if(k!==pusing||!tel.open||root.hidden||tujuan!==tab)return
   if(!a.ok)throw Error(d.ralat||'Sesi tetamu tidak dapat disahkan.')
   if(!sama)throw Error(sedia28?'Beg belum sepadan dengan resit. Muat semula di zon selamat.':'Masuk dunia dahulu.')
